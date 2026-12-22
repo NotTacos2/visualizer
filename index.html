@@ -25,7 +25,9 @@
         for (let i = 0; i < 10; i++) { // basically 10 particles
             particles[i] = {
                 x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height
+                y: Math.random() * canvas.height,
+                velox: Math.random(),
+                veloy: Math.random()
             };
         }
 
@@ -74,6 +76,7 @@
             particles.forEach((particle, i) => {
                 const amp = Math.abs(data[i] - 128) / 128;
                 ctx.beginPath();
+                particle.x += particle.velox * (amp * 5);
                 ctx.arc(particle.x, particle.y, (amp * 5) + 3, 0, 7);
                 ctx.fill();   
             });
