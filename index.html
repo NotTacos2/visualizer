@@ -77,16 +77,15 @@
                 const amp = Math.abs(data[i] - 128) / 128;
                 ctx.beginPath();
                 particle.x += particle.velox * (amp * 5);
-                console.log(particle.x);
-                if (particle.x > 756) {
+                if (particle.x > canvas.width) {
                     particle.x -= Math.random();
                     console.log("moving left now");
                 }
-                if (particle.x < 0) {
+                if (particle.x < canvas.width) {
                     particle.x += Math.random();
                     console.log("moving right now");
                 }
-                if (particle.x > 1000 || particle.x < 0) {
+                if (particle.x > canvas.width || particle.x < canvas.width) {
                     for (let i = 0; i < 10; i++) { // regenerate
                         particles[i] = {
                             x: Math.random() * canvas.width,
