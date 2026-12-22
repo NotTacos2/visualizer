@@ -77,6 +77,15 @@
                 const amp = Math.abs(data[i] - 128) / 128;
                 ctx.beginPath();
                 particle.x += particle.velox * (amp * 5);
+                console.log(particle.x);
+                if (particle.x < 756) {
+                    particle.x -= Math.random();
+                    console.log("moving left now");
+                }
+                if (particle.x > 0) {
+                    particle.x += Math.random();
+                    console.log("moving right now");
+                }
                 ctx.arc(particle.x, particle.y, (amp * 5) + 3, 0, 7);
                 ctx.fill();   
             });
