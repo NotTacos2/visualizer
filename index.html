@@ -6,6 +6,7 @@
     <title>Music Visualizer</title>
 </head>
 <body>
+    <p>Warning: This Visualizer may trigger seizures for people with photosensitive epilepsy!</p>
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
     <canvas id="canvas" width="800" height="300"></canvas>
@@ -33,7 +34,7 @@
                 source.connect(analyzer);
                 analyzer.connect(audioCtx.destination);
                 analyzer.fftSize = 256;
-                analyzer.smoothingTimeConstant = 0.8; // I think this is good enough
+                analyzer.smoothingTimeConstant = 1; // I think this is good enough
                 data = new Uint8Array(analyzer.frequencyBinCount);
                 draw();
             }
@@ -41,7 +42,7 @@
         };
 
         function draw() {
-            analyzer.getByteFrequencyData(data);
+            analyzer.getByteTimeDomainData(data);
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const barWidth = canvas.width / data.length;
             ctx.fillStyle = "gold";
