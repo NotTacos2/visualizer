@@ -50,13 +50,16 @@
                 ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
                 ctx.fillRect(
                     i * barWidth,
-                    canvas.height - height,
+                    (canvas.height / 2) - height,
                     barWidth - 1,
                     height
                 );
-                //ctx.fillRect(
-
-                //);
+                ctx.fillRect(
+                    i * barWidth,
+                    canvas.height / 2,
+                    barWidth - 1,
+                    height
+                );
             }
             requestAnimationFrame(draw);
         }
