@@ -20,6 +20,14 @@
         let audioCtx;
         let analyzer;
         let data;
+        const particles = [];
+
+        for (let i = 0; i < 10; i++) { // basically 10 particles
+            particles[i] = {
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height
+            };
+        }
 
         file.onchange = () => {
             if (!file.files.length) return;
@@ -63,6 +71,12 @@
                     height
                 );
             }
+            particles.forEach((particle, i) => {
+                const amp = Math.abs(data[i] - 128) / 128;
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, (amp * 5) + 3, 0, 7);
+                ctx.fill();   
+            });
             requestAnimationFrame(draw);
         }
     </script>
