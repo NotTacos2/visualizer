@@ -76,6 +76,7 @@
             particles.forEach((particle, i) => {
                 const amp = Math.abs(data[i] - 128) / 128;
                 ctx.beginPath();
+                particle.x += particle.velox * (amp * 5);
                 if (particle.x > 756) {
                     particle.x -= Math.random();
                     console.log("moving left now");
